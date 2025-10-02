@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Goldman:wght@400;700&family=Inter:wght@300;400;500;600&family=Parkinsans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-sand text-midnight antialiased font-sans;
+}
+
+@layer utilities {
+  .scroll-elegant {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(44, 44, 44, 0.16) transparent;
+    scroll-behavior: smooth;
+  }
+  
+  .scroll-elegant::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .scroll-elegant::-webkit-scrollbar-track {
+    background: rgba(233, 226, 220, 0.3);
+    border-radius: 12px;
+    margin: 4px 0;
+  }
+  
+  .scroll-elegant::-webkit-scrollbar-thumb {
+    border-radius: 12px;
+    background: rgba(44, 44, 44, 0.15);
+    border: 2px solid transparent;
+    background-clip: content-box;
+    transition: background-color 0.2s ease;
+  }
+  
+  .scroll-elegant:hover::-webkit-scrollbar-thumb {
+    background: rgba(44, 44, 44, 0.25);
+    background-clip: content-box;
+  }
+  
+  .scroll-elegant::-webkit-scrollbar-thumb:hover {
+    background: rgba(44, 44, 44, 0.35);
+    background-clip: content-box;
+  }
+  
+  /* Đảm bảo chat container có layout đúng */
+  .chat-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100%;
+  }
+  
+  /* Đảm bảo message bubble có đủ margin */
+  .message-bubble:last-child {
+    margin-bottom: 20px;
+  }
+  
+  /* Padding bottom cho scroll container */
+  .scroll-elegant {
+    box-sizing: border-box;
+    padding-bottom: 16px !important;
+  }
+  
+  /* Đảm bảo tin nhắn cuối không bị che */
+  .message-bubble:last-child > div {
+    margin-bottom: 0;
+  }
+
+  /* Animation Classes */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 0.6s;
+  }
+
+  .animate-bounce-slow {
+    animation: bounceSlow 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounceSlow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Intersection Observer animations */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

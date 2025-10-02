@@ -1,0 +1,11 @@
+flask
+numpy
+opencv-python
+mediapipe
+torch
+soundfile
+transformers
+pydub
+flask-cors
+pillow
+gunicorn
